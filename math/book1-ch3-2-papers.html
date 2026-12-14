@@ -60,13 +60,13 @@ header.hero p{margin:2px 0;opacity:.93;font-size:15px}
 </style></head><body>
 <header class="hero"><h1>3-2 一元一次方程式的解法 · 六份考卷（A～F 卷）</h1>
 <p>一元一次方程式的解法 ‧ 120 題切成 6 卷平行卷，每卷 20 題（填充10＋計算10）</p>
-<p>每卷 20 題（填充10＋計算10）‧ A～F 為平行卷（同題型、不同數字）‧ 螢幕頁碼＝列印頁碼 ‧ 列印時只印目前這一卷</p>
+<p>每卷 20 題（填充10＋計算10）‧ A～F 為平行卷（同題型、不同數字）‧ 螢幕頁碼＝列印頁碼 ‧ 可印目前這一卷或 A～F 全部（可選紙張、單欄／雙欄）</p>
 <p style="margin-top:12px"><a href="book1-ch3.html" style="display:inline-block;color:#0b6b78;background:#fff;border-radius:20px;padding:6px 16px;font-weight:700;text-decoration:none">← 回第 3 章</a></p></header>
 <div class="wrap">
 <div class="tabs"><button class="tab on" data-p="A" onclick="showPaper('A')">A 卷</button><button class="tab" data-p="B" onclick="showPaper('B')">B 卷</button><button class="tab" data-p="C" onclick="showPaper('C')">C 卷</button><button class="tab" data-p="D" onclick="showPaper('D')">D 卷</button><button class="tab" data-p="E" onclick="showPaper('E')">E 卷</button><button class="tab" data-p="F" onclick="showPaper('F')">F 卷</button></div>
-<div style="text-align:center"><a class="dl" id="dlbtn" href="book1-ch3-2-A.pdf" download>⬇ 下載本卷 PDF（A 卷）</a></div>
-<div class="tips">💡 選一份卷（A～F），每題按「顯示解析」看答案與完整計算過程；可用「⬇ 下載本卷 PDF」下載該卷考卷，或用瀏覽器列印（⌘/Ctrl+P）只會印出目前這一卷，分頁與螢幕一致。</div>
-<section class="paper on" data-p="A"><div class="printpage"><div class="pageband"><span class="pno">📄 A卷 · 第 1 頁 / 共 10 頁</span><span class="pttl">3-2 一元一次方程式的解法</span></div><div class="paperhd">A 卷　3-2 一元一次方程式的解法<small>填充10・計算10 ‧ 共20題</small></div><div class="qcard" data-ans="-1">
+<div style="text-align:center"><a class="dl" id="dlbtn" href="book1-ch3-2-A.pdf" download>⬇ 下載本卷 PDF（A 卷）</a> <button class="dl pbtn" id="p1btn" onclick="printOne()">🖨 列印本卷（A 卷）</button> <button class="dl pbtn" onclick="printAll()">🖨 列印 A～F 六卷</button></div>
+<div class="tips">💡 選一份卷（A～F），每題按「顯示解析」看答案與完整計算過程；可用「⬇ 下載本卷 PDF」下載該卷考卷；按「🖨 列印本卷」或「🖨 列印 A～F 六卷」可先選紙張（A4／B4／A3）和直式／橫式、單欄／雙欄再印（解析不會印出來）。</div>
+<div id="paper"><section class="paper on" data-p="A"><div class="printpage"><div class="pageband"><span class="pno">📄 A卷 · 第 1 頁 / 共 10 頁</span><span class="pttl">3-2 一元一次方程式的解法</span></div><div class="paperhd">A 卷　3-2 一元一次方程式的解法<small>填充10・計算10 ‧ 共20題</small></div><div class="qcard" data-ans="-1">
   <div class="qhead"><span class="tbadge" style="background:#2a9d8f">填充</span><span class="qid">3-2-F01</span></div>
   <div class="qbody">解一元一次方程式 2<i>x</i>＋8＝10，則 <i>x</i>＝______</div>
   
@@ -906,7 +906,7 @@ header.hero p{margin:2px 0;opacity:.93;font-size:15px}
   <div class="work" style="min-height:5cm"><span class="wlabel">✎ 計算 / 作答區</span></div>
   <button class="revbtn" onclick="tog(this)">顯示解析 ▼</button>
   <div class="sol"><div class="ans">✅ 答案：−1</div><div class="expl"><b>解析：</b>① 兩邊同時加上 4<i>x</i>（消掉右邊的 <i>x</i>）：<br>　13<i>x</i>＋4＝−9<br>② 兩邊同時減去 4（消掉左邊的常數）：<br>　13<i>x</i>＝−13<br>③ 兩邊同時除以 13（把係數變成 1）：<br>　<b><i>x</i>＝−1</b><br>④ 驗算：左＝−5、右＝−5，相等 ✔</div></div>
-</div></div></section>
+</div></div></section></div>
 </div>
 <script>
 function showPaper(name){
@@ -914,6 +914,7 @@ function showPaper(name){
   document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.p===name);});
   var dl=document.getElementById('dlbtn');
   if(dl&&PDFBASE){dl.href=PDFBASE+name+'.pdf';dl.textContent='⬇ 下載本卷 PDF（'+name+' 卷）';}
+  var pb=document.getElementById('p1btn');if(pb)pb.textContent='🖨 列印本卷（'+name+' 卷）';
   window.scrollTo(0,0);
 }
 function tog(b){var c=b.closest('.qcard');var s=b.nextElementSibling;var on=s.classList.toggle('show');
@@ -1113,5 +1114,22 @@ const PDFBASE="book1-ch3-2-";</script><style>
 })();
 
 </script>
+<script src="/printopts.js"></script><script>
+function printOne(){document.body.classList.remove('pall');window.print();}
+function printAll(){document.body.classList.add('pall');window.print();}
+window.addEventListener('beforeprint',function(){var st=document.getElementById('bw-po-css');document.body.classList.toggle('po2',!!(st&&/column-count:2/.test(st.textContent)));});
+window.addEventListener('afterprint',function(){document.body.classList.remove('pall');});
+</script>
+<style>
+.pbtn{border:0;font:inherit;font-weight:800;cursor:pointer;background:var(--primary);box-shadow:0 2px 8px rgba(31,111,139,.35)}
+@media print{
+  body.pall .paper{display:block!important}
+  body.pall .paper+.paper{break-before:page;page-break-before:always}
+  #paper>.paper,#paper .printpage{break-inside:auto!important;page-break-inside:auto!important}
+  body.po2 .printpage{break-before:auto!important;page-break-before:auto!important}
+  body.po2 .pageband{display:none!important}
+  body:not(.po2) #paper{column-count:auto!important}
+}
+</style>
 <script src="/fontsize.js" defer></script><script src="/mobile.js" defer></script>
 </body></html>
